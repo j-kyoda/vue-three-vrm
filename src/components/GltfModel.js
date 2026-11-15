@@ -1,78 +1,49 @@
-class GltfModel {
-  constructor() {
-    this.gltf = null
-  }
+import { BaseModel } from '@/components/BaseModel.js';
 
-  // getter
-  get scene() {
-    return this.gltf.scene
+class GltfModel extends BaseModel {
+  constructor() {
+    super()
   }
 
   // methods
-  setModel(gltf_) {
-    this.gltf = gltf_
-  }
-
-  setPosition(pos) {
-    if (!this.gltf) {
-      return
-    }
-    if (pos) {
-      this.gltf.scene.position.set(pos.x, pos.y, pos.z)
-    } else {
-      this.gltf.scene.position.set(0, 0, 0)
-    }
-  }
-
-  getPosition() {
-    if (!this.gltf) {
-      return null
-    }
-    return {
-      x: this.gltf.scene.position.x,
-      y: this.gltf.scene.position.y,
-      z: this.gltf.scene.position.z,
-    }
-  }
-
   setRotation(rot) {
-    if (!this.gltf) {
+    if (!this.model) {
       return
     }
     if (rot) {
-      this.gltf.scene.rotation.set(rot.x, rot.y, rot.z)
+      this.model.scene.rotation.set(rot.x, rot.y, rot.z)
     } else {
-      this.gltf.scene.rotation.set(0, 0, 0)
+      this.model.scene.rotation.set(0, 0, 0)
     }
   }
 
   getRotation() {
-    if (!this.gltf) {
+    if (!this.model) {
       return null
     }
     return {
-      x: this.gltf.scene.rotation.x,
-      y: this.gltf.scene.rotation.y,
-      z: this.gltf.scene.rotation.z,
+      x: this.model.scene.rotation.x,
+      y: this.model.scene.rotation.y,
+      z: this.model.scene.rotation.z,
     }
   }
 
   setScale(scale) {
-    if (!this.gltf) {
+    if (!this.model) {
       return
     }
     if (scale) {
-      this.gltf.scene.scale.set(scale.x, scale.y, scale.z)
+      this.model.scene.scale.set(scale.x, scale.y, scale.z)
     } else {
-      this.gltf.scene.scale.set(1, 1, 1)
+      this.model.scene.scale.set(1, 1, 1)
     }
   }
 
   setTexture(wrap, repeat) {
-    if (!this.gltf) {
+    if (!this.model) {
       return
     }
-    this.gltf.scene.traverse((child) => {
+    this.model.scene.traverse((child) => {
       if (child.isMesh && child.material.map) {
         // set Wrapping mode to Repeat
         if (wrap) {

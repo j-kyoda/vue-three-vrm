@@ -1,100 +1,94 @@
-class LightModel {
+import { BaseModel } from '@/components/BaseModel.js';
+
+class LightModel extends BaseModel {
   constructor() {
-    this.light = null
+    super()
   }
 
   // getter
   get type() {
-    if (this.light.isAmbientLight) {
+    if (this.model.isAmbientLight) {
       return 'ambient'
     }
-    if (this.light.isDirectionalLight) {
+    if (this.model.isDirectionalLight) {
       return 'directional'
     }
-    if (this.light.isSpotLight) {
+    if (this.model.isSpotLight) {
       return 'spot'
     }
-    if (this.light.isPointLight) {
+    if (this.model.isPointLight) {
       return 'point'
     }
-    if (this.light.isLight) {
+    if (this.model.isLight) {
       return 'light'
     }
     return 'UNKNOWN'
   }
 
   // methods
-  setModel(model) {
-    this.light = model
-  }
-
-  getModel() {
-    return this.light
-  }
-
   setColor(color) {
-    if (!this.light) {
+    if (!this.model) {
       return
     }
     if (color !== null) {
-      this.light.color = color
+      this.model.color = color
     }
   }
 
   setIntensity(intensity) {
-    if (!this.light) {
+    if (!this.model) {
       return
     }
     if (intensity !== null) {
-      this.light.intensity = intensity
+      this.model.intensity = intensity
     }
   }
 
   setPosition(pos) {
-    if (!this.light) {
+    if (!this.model) {
       return
     }
     if (pos) {
-      this.light.position.set(pos.x, pos.y, pos.z)
+      this.model.position.set(pos.x, pos.y, pos.z)
     } else {
-      this.light.position.set(0, 0, 0)
+      this.model.position.set(0, 0, 0)
     }
   }
 
   getPosition() {
-    if (!this.light) {
+    if (!this.model) {
       return null
     }
     return {
-      x: this.light.position.x,
-      y: this.light.position.y,
-      z: this.light.position.z,
+      x: this.model.position.x,
+      y: this.model.position.y,
+      z: this.model.position.z,
     }
   }
 
   setTarget(pos) {
-    if (!this.light) {
+    if (!this.model) {
       return
     }
-    if (!this.light.target) {
+    if (!this.model.target) {
       return
     }
     if (pos) {
-      this.light.target.position.set(pos.x, pos.y, pos.z)
+      this.model.target.position.set(pos.x, pos.y, pos.z)
     }
   }
 
   getTarget() {
-    if (!this.light) {
+    if (!this.model) {
       return null
     }
-    if (!this.light.target) {
+    if (!this.model.target) {
       return null
     }
     return {
-      x: this.light.target.position.x,
-      y: this.light.target.position.y,
-      z: this.light.target.position.z,
+      x: this.model.target.position.x,
+      y: this.model.target.position.y,
+      z: this.model.target.position.z,
     }
   }
 

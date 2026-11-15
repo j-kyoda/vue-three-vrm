@@ -1,22 +1,17 @@
-class VrmModel {
+import { BaseModel } from '@/components/BaseModel.js';
+
+class VrmModel extends BaseModel {
   constructor() {
-    this.vrm = null
+    super()
     this.vrma = null
     this.mixer = null
   }
   // getter
-  get scene() {
-    if (this.vrm) {
-      return this.vrm.scene
-    }
-    return null
+  get vrm() {
+    return this.model
   }
 
   // methods
-  setModel(vrm_) {
-    this.vrm = vrm_
-  }
-
   setVrma(vrma_) {
     this.vrma = vrma_
   }
@@ -25,54 +20,40 @@ class VrmModel {
     this.mixer = mixer_
   }
 
-  setPosition(pos) {
-    this.vrm.scene.position.x = pos.x
-    this.vrm.scene.position.y = pos.y
-    this.vrm.scene.position.z = pos.z
-  }
-
-  getPosition() {
-    return {
-      x: this.vrm.scene.position.x,
-      y: this.vrm.scene.position.y,
-      z: this.vrm.scene.position.z,
-    }
-  }
-
   setPose(pose) {
-    if (this.vrm) {
-      this.vrm.humanoid.setNormalizedPose(pose)
+    if (this.model) {
+      this.model.humanoid.setNormalizedPose(pose)
     }
   }
 
   getPose() {
-    if (this.vrm) {
-      return this.vrm.humanoid.getNormalizedPose()
+    if (this.model) {
+      return this.model.humanoid.getNormalizedPose()
     }
     return null
   }
 
   updatePose() {
-    if (this.vrm) {
-      this.vrm.humanoid.update()
+    if (this.model) {
+      this.model.humanoid.update()
     }
   }
 
   resetPose() {
-    if (this.vrm) {
-      this.vrm.humanoid.resetNormalizedPose()
+    if (this.model) {
+      this.model.humanoid.resetNormalizedPose()
     }
   }
 
   getBoneNode(bone) {
-    if (this.vrm) {
-      return this.vrm.humanoid.getNormalizedBoneNode(bone)
+    if (this.model) {
+      return this.model.humanoid.getNormalizedBoneNode(bone)
     }
     return null
   }
 
   isValid() {
-    if (this.vrm) {
+    if (this.model) {
       return true
     }
     return false
@@ -121,43 +102,43 @@ class VrmModel {
   }
 
   getMetaVersion() {
-    if (this.vrm) {
-      return this.vrm.meta.metaVersion
+    if (this.model) {
+      return this.model.meta.metaVersion
     }
     return null
   }
 
   setExpression(name, value) {
-    if (this.vrm) {
-      this.vrm.expressionManager.setValue(name, value)
+    if (this.model) {
+      this.model.expressionManager.setValue(name, value)
     }
   }
 
   getExpression(name) {
-    if (this.vrm) {
-      return this.vrm.expressionManager.getValue(name)
+    if (this.model) {
+      return this.model.expressionManager.getValue(name)
     }
     return null
   }
 
   updateExpression() {
-    if (this.vrm) {
-      return this.vrm.expressionManager.update()
+    if (this.model) {
+      return this.model.expressionManager.update()
     }
     return null
   }
 
   resetExpression() {
-    if (this.vrm) {
-      return this.vrm.expressionManager.resetValues()
+    if (this.model) {
+      return this.model.expressionManager.resetValues()
     }
     return null
   }
 
   getExpressionNames() {
-    if (this.vrm) {
+    if (this.model) {
       let names = []
-      for (const name in this.vrm.expressionManager.expressionMap) {
+      for (const name in this.model.expressionManager.expressionMap) {
         names.push(name)
       }
       return names
@@ -166,15 +147,15 @@ class VrmModel {
   }
 
   importExpression(data) {
-    if (this.vrm) {
+    if (this.model) {
       for (const name in data) {
-        this.vrm.expressionManager.setValue(name, data[name])
+        this.model.expressionManager.setValue(name, data[name])
       }
     }
   }
 
   exportExpression() {
-    if (this.vrm) {
+    if (this.model) {
       let data = {}
       const names = this.getExpressionNames()
       for (const name in names) {
@@ -189,8 +170,8 @@ class VrmModel {
     if (this.mixer) {
       this.mixer.update(deltaTime)
     }
-    if (this.vrm) {
-      this.vrm.update(deltaTime)
+    if (this.model) {
+      this.model.update(deltaTime)
     }
   }
 }
