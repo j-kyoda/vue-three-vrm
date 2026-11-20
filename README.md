@@ -123,6 +123,37 @@ const cb_animate = (context) => {
 | initialized  | Occurs when the renderer setup is complete.            | ContextObject  |
 | animate      | Occurs before the rendering process in animation loop. | ContextObject  |
 
+## ThreeBloomFrame
+
+### Props
+
+| ID               | Type     | Default | Description                            |
+| :--------------- | :------- | :------ | :------------------------------------- |
+| animation        | Boolean  | false   | Controls animation loop execution.     |
+| clearAlpha       | Number   | 1.0     | Clear Alpha value. Ranges from 0 to 1. |
+| clearColor       | String   | #7fbfff | Clear color value.                     |
+| useOrbitControls | Boolean  | false   | Enables/disables `OrbitControls`.      |
+| useGridHelper    | Boolean  | false   | Shows/hides the grid.                  |
+| useAxesHelper    | Boolean  | false   | Shows/hides the 3D axis arrows.        |
+| useDefaultLight  | Boolean  | false   | Sets up default lighting.              |
+| bloomStrength    | Number   | 1.0     | bloom Strength                         |
+| bloomRadius      | Number   | 0.4     | bloom Radius                           |
+| bloomThreshold   | Number   | 0.85    | bloom Threshold                        |
+
+
+```
+  // Include mesh in bloom pass layer so only targeted objects glow
+  mesh.layers.enable(1);
+```
+
+### Events (Emits)
+
+| Event        | Description                                            | Payload        |
+| :----------- | :----------------------------------------------------- | :------------- |
+| initialized  | Occurs when the renderer setup is complete.            | ContextObject  |
+| animate      | Occurs before the rendering process in animation loop. | ContextObject  |
+
+
 ## ContextObject
 
 ```
