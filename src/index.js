@@ -7,6 +7,7 @@ import DirectionalLightControl from '@/components/DirectionalLightControl.vue'
 import GltfControl from '@/components/GltfControl.vue'
 import PointLightControl from '@/components/PointLightControl.vue'
 import SpotLightControl from '@/components/SpotLightControl.vue'
+import ThreeBloomFrame from '@/components/ThreeBloomFrame.vue'
 import ThreeFrame from '@/components/ThreeFrame.vue'
 import VroidControl from '@/components/VroidControl.vue'
 import VroidExpression from '@/components/VroidExpression.vue'
@@ -25,6 +26,7 @@ export {
   PointLightControl,
   ResourceLoader,
   SpotLightControl,
+  ThreeBloomFrame,
   ThreeFrame,
   VrmModel,
   VroidControl,
