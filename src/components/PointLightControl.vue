@@ -1,5 +1,5 @@
 <script setup>
-import { onMounted, ref, watch } from 'vue'
+import { onMounted, watch } from 'vue'
 
 import * as THREE from 'three'
 
@@ -34,51 +34,51 @@ const props = defineProps({
   },
 })
 
-const lightModel = ref(null)
-lightModel.value = new LightModel()
+let lightModel = null
+lightModel = new LightModel()
 
 onMounted(() => {
   emits('loading', props.name)
-  if (!lightModel.value.getModel()) {
+  if (!lightModel.getModel()) {
     const model = new THREE.PointLight()
-    lightModel.value.setModel(model)
+    lightModel.setModel(model)
   }
-  const model = lightModel.value.getModel()
+  const model = lightModel.getModel()
   if (props.color) {
     const color = new THREE.Color(props.color)
-    lightModel.value.setColor(color)
+    lightModel.setColor(color)
   }
-  lightModel.value.setIntensity(props.intensity)
-  lightModel.value.setPosition(props.position)
+  lightModel.setIntensity(props.intensity)
+  lightModel.setPosition(props.position)
   if (props.distance) {
     model.distance = props.distance
   }
   if (props.decay) {
     model.decay = props.decay
   }
-  emits('loaded', props.name, lightModel.value)
+  emits('loaded', props.name, lightModel)
 })
 
 watch(() => props.color, () => {
   const color = new THREE.Color(props.color)
-  lightModel.value.setColor(color)
+  lightModel.setColor(color)
 })
 
 watch(() => props.intensity, () => {
-  lightModel.value.setIntensity(props.intensity)
+  lightModel.setIntensity(props.intensity)
 })
 
 watch(() => props.position, () => {
-  lightModel.value.setPosition(props.position)
+  lightModel.setPosition(props.position)
 })
 
 watch(() => props.distance, () => {
-  const model = lightModel.value.getModel()
+  const model = lightModel.getModel()
   model.distance = props.distance
 })
 
 watch(() => props.decay, () => {
-  const model = lightModel.value.getModel()
+  const model = lightModel.getModel()
   model.decay = props.decay
 })
 </script>

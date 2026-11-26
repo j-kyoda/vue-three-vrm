@@ -1,5 +1,5 @@
 <script setup>
-import { onMounted, ref, watch } from 'vue'
+import { onMounted, watch } from 'vue'
 
 import * as THREE from 'three'
 
@@ -22,30 +22,30 @@ const props = defineProps({
   }
 })
 
-const lightModel = ref(null)
-lightModel.value = new LightModel()
+let lightModel = null
+lightModel = new LightModel()
 
 onMounted(() => {
   emits('loading', props.name)
-  if (!lightModel.value.getModel()) {
+  if (!lightModel.getModel()) {
     const model = new THREE.AmbientLight()
-    lightModel.value.setModel(model)
+    lightModel.setModel(model)
   }
   if (props.color) {
     const color = new THREE.Color(props.color)
-    lightModel.value.setColor(color)
+    lightModel.setColor(color)
   }
-  lightModel.value.setIntensity(props.intensity)
-  emits('loaded', props.name, lightModel.value)
+  lightModel.setIntensity(props.intensity)
+  emits('loaded', props.name, lightModel)
 })
 
 watch(() => props.color, () => {
   const color = new THREE.Color(props.color)
-  lightModel.value.setColor(color)
+  lightModel.setColor(color)
 })
 
 watch(() => props.intensity, () => {
-  lightModel.value.setIntensity(props.intensity)
+  lightModel.setIntensity(props.intensity)
 })
 </script>
 

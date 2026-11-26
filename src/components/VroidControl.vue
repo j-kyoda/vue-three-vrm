@@ -1,6 +1,4 @@
 <script setup>
-import { ref } from 'vue'
-
 import * as THREE from 'three'
 import { createVRMAnimationClip, VRMLookAtQuaternionProxy } from '@pixiv/three-vrm-animation'
 
@@ -68,8 +66,8 @@ const props = defineProps({
   }
 })
 
-const vrmModel = ref(null)
-vrmModel.value = new VrmModel()
+let vrmModel = null
+vrmModel = new VrmModel()
 
 
 const cb_loading = (name) => {
@@ -80,40 +78,40 @@ const cb_loading = (name) => {
 const cb_loaded = (name, data) => {
   //console.log('loaded')
   if ('vrm' in data) {
-    vrmModel.value.setModel(data.vrm)
+    vrmModel.setModel(data.vrm)
     // add LookAt Object
     const lookAtQuatProxy = new VRMLookAtQuaternionProxy(
-      vrmModel.value.vrm.lookAt)
+      vrmModel.vrm.lookAt)
     lookAtQuatProxy.name = 'lookAtQuaternionProxy'
-    vrmModel.value.vrm.scene.add(lookAtQuatProxy)
+    vrmModel.vrm.scene.add(lookAtQuatProxy)
     // animation mixer
     const mixer = new THREE.AnimationMixer(
-      vrmModel.value.vrm.scene)
-    vrmModel.value.setMixer(mixer)
+      vrmModel.vrm.scene)
+    vrmModel.setMixer(mixer)
   }
   if ('pose' in data) {
-    vrmModel.value.resetPose()
-    vrmModel.value.setPose(data.pose)
-    vrmModel.value.updatePose()
+    vrmModel.resetPose()
+    vrmModel.setPose(data.pose)
+    vrmModel.updatePose()
   }
   if ('expression' in data) {
-    vrmModel.value.resetExpression()
-    vrmModel.value.importExpression(data.expression)
-    vrmModel.value.updateExpression()
+    vrmModel.resetExpression()
+    vrmModel.importExpression(data.expression)
+    vrmModel.updateExpression()
   }
   if ('vrma' in data) {
-    vrmModel.value.setVrma(data.vrma)
+    vrmModel.setVrma(data.vrma)
 
     if (props.vrma_autoplay) {
       // create animation clip
       const clip = createVRMAnimationClip(
-        vrmModel.value.vrma, vrmModel.value.vrm)
-      vrmModel.value.mixer.stopAllAction()
-      vrmModel.value.mixer.clipAction(clip).play()
+        vrmModel.vrma, vrmModel.vrm)
+      vrmModel.mixer.stopAllAction()
+      vrmModel.mixer.clipAction(clip).play()
     }
   }
 
-  emit('loaded', name, vrmModel.value)
+  emit('loaded', name, vrmModel)
 }
 </script>
 

@@ -1,5 +1,5 @@
 <script setup>
-import { onMounted, ref, watch } from 'vue'
+import { onMounted, watch } from 'vue'
 
 import * as THREE from 'three'
 
@@ -50,8 +50,8 @@ const WRAP_MODES = {
   'MIRRORED_REPEAT': THREE.MirroredRepeatWrapping,
 }
 
-const gltfModel = ref(null)
-gltfModel.value = new GltfModel()
+let gltfModel = null
+gltfModel = new GltfModel()
 
 const getWrapMode = (mode) => {
   if (typeof mode == 'number') {
@@ -79,24 +79,24 @@ const loadGltf = async (url) => {
 
   const data = await _loadGltf(url)
   if (data) {
-    gltfModel.value.setModel(data)
+    gltfModel.setModel(data)
     // scale
     if (props.scale) {
-      gltfModel.value.setScale(props.scale)
+      gltfModel.setScale(props.scale)
     } else {
-      gltfModel.value.setScale({'x': 1, 'y': 1, 'z': 1})
+      gltfModel.setScale({'x': 1, 'y': 1, 'z': 1})
     }
     // position
     if (props.position) {
-      gltfModel.value.setPosition(props.position)
+      gltfModel.setPosition(props.position)
     } else {
-      gltfModel.value.setPosition({'x': 0, 'y': 0, 'z': 0})
+      gltfModel.setPosition({'x': 0, 'y': 0, 'z': 0})
     }
     // rotation
     if (props.rotation) {
-      gltfModel.value.setRotation(props.rotation)
+      gltfModel.setRotation(props.rotation)
     } else {
-      gltfModel.value.setRotation({'x': 0, 'y': 0, 'z': 0})
+      gltfModel.setRotation({'x': 0, 'y': 0, 'z': 0})
     }
     // texture
     const wrap = {'s': '', 't': ''}
@@ -112,8 +112,8 @@ const loadGltf = async (url) => {
       repeat.u = props.repeat.u
       repeat.v = props.repeat.v
     }
-    gltfModel.value.setTexture(wrap, repeat)
-    emits('loaded', props.name, gltfModel.value)
+    gltfModel.setTexture(wrap, repeat)
+    emits('loaded', props.name, gltfModel)
   } else {
     emits('loaded', props.name, null)
   }
@@ -122,8 +122,8 @@ const loadGltf = async (url) => {
 const setGltf = (data) => {
   emits('loading', props.name)
   if (data) {
-    gltfModel.value.setModel(data)
-    emits('loaded', props.name, gltfModel.value)
+    gltfModel.setModel(data)
+    emits('loaded', props.name, gltfModel)
   } else {
     emits('loaded', props.name, null)
   }
@@ -150,20 +150,20 @@ watch(() => props.url, () => {
 })
 
 watch(() => props.scale, () => {
-  if (gltfModel.value) {
-    gltfModel.value.setScale(props.scale)
+  if (gltfModel) {
+    gltfModel.setScale(props.scale)
   }
 })
 
 watch(() => props.position, () => {
-  if (gltfModel.value) {
-    gltfModel.value.setPosition(props.position)
+  if (gltfModel) {
+    gltfModel.setPosition(props.position)
   }
 })
 
 watch(() => props.rotation, () => {
-  if (gltfModel.value) {
-    gltfModel.value.setRotation(props.rotation)
+  if (gltfModel) {
+    gltfModel.setRotation(props.rotation)
   }
 })
 </script>

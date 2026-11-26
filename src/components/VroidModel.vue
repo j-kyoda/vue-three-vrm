@@ -1,6 +1,4 @@
 <script setup>
-import { ref } from 'vue'
-
 import VroidExpression from '@/components/VroidExpression.vue'
 import VroidPose from '@/components/VroidPose.vue'
 import VroidVrm from '@/components/VroidVrm.vue'
@@ -57,10 +55,10 @@ const props = defineProps({
 const tasks = {}
 const done_tasks = {}
 
-const _expression_data = ref(null)  // expression
-const _pose_data = ref(null)        // pose
-const _vrm_data = ref(null)         // vrm
-const _vrma_data = ref(null)        // vrma
+let _expression_data = null  // expression
+let _pose_data = null        // pose
+let _vrm_data = null         // vrm
+let _vrma_data = null        // vrma
 
 
 const callback_loading = (name, command) => {
@@ -78,16 +76,16 @@ const callback_loaded = (name, command, is_ok, data) =>{
 
   if (is_ok) {
     if (command == 'load_expression') {
-      _expression_data.value = data
+      _expression_data = data
     }
     if (command == 'load_pose') {
-      _pose_data.value = data
+      _pose_data = data
     }
     if (command == 'load_vrm') {
-      _vrm_data.value = data
+      _vrm_data = data
     }
     if (command == 'load_vrma') {
-      _vrma_data.value = data
+      _vrma_data = data
     }
     done_tasks[name] = command
   }
@@ -100,16 +98,16 @@ const callback_loaded = (name, command, is_ok, data) =>{
     for (const name in done_tasks) {
       const command = done_tasks[name]
       if (command == 'load_expression') {
-        data['expression'] = _expression_data.value
+        data['expression'] = _expression_data
       }
       if (command == 'load_pose') {
-        data['pose'] = _pose_data.value
+        data['pose'] = _pose_data
       }
       if (command == 'load_vrm') {
-        data['vrm'] = _vrm_data.value
+        data['vrm'] = _vrm_data
       }
       if (command == 'load_vrma') {
-        data['vrma'] = _vrma_data.value
+        data['vrma'] = _vrma_data
       }
     }
     emit('loaded', props.name, data)
