@@ -205,7 +205,7 @@ const init = () => {
 
 onMounted(async () => {
   if (!WebGL.isWebGL2Available()) {
-    const warning = WebGL.getWebGLErrorMessage()
+    const warning = WebGL.getWebGL2ErrorMessage()
     console.error(warning)
     return
   }
