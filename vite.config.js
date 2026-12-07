@@ -14,7 +14,7 @@ export default defineConfig({
   publicDir: process.env.NODE_ENV === 'production' ? false : true,
   build: {
     lib: {
-      entry: resolve(__dirname, 'src/index.js'),
+      entry: resolve(import.meta.dirname, 'src/index.js'),
       name: 'VueThreeVrm',
       fileName: (format) => `vue-three-vrm.${format}.js`
     },
