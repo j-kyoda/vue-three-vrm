@@ -122,6 +122,7 @@ const cb_animate = (context) => {
 | :----------- | :----------------------------------------------------- | :------------- |
 | initialized  | Occurs when the renderer setup is complete.            | ContextObject  |
 | animate      | Occurs before the rendering process in animation loop. | ContextObject  |
+| disposed     | Occurs when cleanup is complete.                       | -              |
 
 ## ThreeBloomFrame
 
@@ -152,6 +153,7 @@ const cb_animate = (context) => {
 | :----------- | :----------------------------------------------------- | :------------- |
 | initialized  | Occurs when the renderer setup is complete.            | ContextObject  |
 | animate      | Occurs before the rendering process in animation loop. | ContextObject  |
+| disposed     | Occurs when cleanup is complete.                       | -              |
 
 
 ## ContextObject
