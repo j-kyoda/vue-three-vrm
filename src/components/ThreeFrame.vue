@@ -10,7 +10,9 @@ import { VRMExpressionPresetName } from '@pixiv/three-vrm'
 import { VRMHumanBoneName } from '@pixiv/three-vrm'
 import { VRMUtils } from '@pixiv/three-vrm'
 
-const emit = defineEmits(['initialized', 'animate'])
+import { disposeObject } from '@/components/ThreeFrame.js'
+
+const emit = defineEmits(['initialized', 'animate', 'disposed'])
 
 const props = defineProps({
   animation: {
@@ -202,6 +204,30 @@ const init = () => {
   emit('initialized', context)
 }
 
+const dispose = () => {
+  if (animationFrameId) {
+    cancelAnimationFrame(animationFrameId)
+    animationFrameId = null
+    animationTimer = null
+ }
+  if (controls) {
+    controls.dispose()
+    controls = null
+  }
+  if (scene) {
+    disposeObject(scene)
+    scene.clear()
+    scene = null
+  }
+  if (renderer) {
+    renderer.dispose()
+    renderer = null
+  }
+  if (camera) {
+    camera = null
+  }
+  emit('disposed')
+}
 
 onMounted(async () => {
   if (!WebGL.isWebGL2Available()) {
@@ -209,6 +235,7 @@ onMounted(async () => {
     console.error(warning)
     return
   }
+
   observer = new ResizeObserver((entries) => {
     const entry = entries[0]
     const el_width = entry.contentRect.width
@@ -230,7 +257,10 @@ onMounted(async () => {
 onUnmounted(() => {
   if (observer) {
     observer.disconnect()
+    observer = null
   }
+
+  dispose()
 })
 </script>
 

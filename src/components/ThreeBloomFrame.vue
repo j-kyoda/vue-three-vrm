@@ -17,8 +17,9 @@ import { VRMExpressionPresetName } from '@pixiv/three-vrm'
 import { VRMHumanBoneName } from '@pixiv/three-vrm'
 import { VRMUtils } from '@pixiv/three-vrm'
 
+import { disposeObject } from '@/components/ThreeFrame.js'
 
-const emit = defineEmits(['initialized', 'animate'])
+const emit = defineEmits(['initialized', 'animate', 'disposed'])
 
 const props = defineProps({
   animation: {
@@ -80,11 +81,8 @@ let finalComposer = null
 let mixPass = null
 let bloomPass = null
 
-// material for mask
-const maskMaterial = new THREE.MeshBasicMaterial({ color: 0x000000 })
-// layer for bloom
-const bloomLayer = new THREE.Layers()
-bloomLayer.set(1)  // BLOOM_SCENE
+let maskMaterial = null  // material for mask
+let bloomLayer = null    // layer for bloom
 
 const animate = (timestamp) => {
   if (animationTimer == null) {
@@ -267,6 +265,10 @@ const init = () => {
     scene.add(ambient)
   }
 
+  maskMaterial = new THREE.MeshBasicMaterial({ color: 0x000000 })
+  bloomLayer = new THREE.Layers()
+  bloomLayer.set(1)  // BLOOM_SCENE
+
   // 1. Basic Render Pass
   const renderPass = new RenderPass(scene, camera)
   const beforeBloom = new SavePass()
@@ -333,6 +335,51 @@ const init = () => {
   emit('initialized', context)
 }
 
+const dispose = () => {
+  if (animationFrameId) {
+    cancelAnimationFrame(animationFrameId)
+    animationFrameId = null
+    animationTimer = null
+  }
+  if (bloomComposer) {
+    for (const pass of bloomComposer.passes) {
+      pass.dispose()
+    }
+    bloomComposer.dispose()
+    bloomComposer = null
+  }
+  if (finalComposer) {
+    for (const pass of finalComposer.passes) {
+      pass.dispose()
+    }
+    finalComposer.dispose()
+    finalComposer = null
+  }
+  if (maskMaterial) {
+    maskMaterial.dispose()
+    maskMaterial = null
+  }
+  if (bloomLayer) {
+    bloomLayer = null
+  }
+  if (controls) {
+    controls.dispose()
+    controls = null
+  }
+  if (scene) {
+    disposeObject(scene)
+    scene.clear()
+    scene = null
+  }
+  if (renderer) {
+    renderer.dispose()
+    renderer = null
+  }
+  if (camera) {
+    camera = null
+  }
+  emit('disposed')
+}
 
 onMounted(async () => {
   if (!WebGL.isWebGL2Available()) {
@@ -340,6 +387,7 @@ onMounted(async () => {
     console.error(warning)
     return
   }
+
   observer = new ResizeObserver((entries) => {
     const entry = entries[0]
     const el_width = entry.contentRect.width
@@ -363,12 +411,10 @@ onMounted(async () => {
 onUnmounted(() => {
   if (observer) {
     observer.disconnect()
-    for (const composer of [bloomComposer, finalComposer]) {
-      for (const pass of composer.passes) pass.dispose()
-      composer.dispose()
-    }
-    maskMaterial.dispose()
+    observer = null
   }
+
+  dispose()
 })
 </script>
 
