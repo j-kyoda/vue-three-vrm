@@ -28,8 +28,8 @@
     },
     "exports": {
         ".": {
-            "import": "./dist/vue-three-vrm.umd.js",
-            "require": "./dist/vue-three-vrm.es.js"
+            "import": "./dist/vue-three-vrm.es.js",
+            "require": "./dist/vue-three-vrm.umd.js"
         },
         "./package.json": "./package.json"
     },
