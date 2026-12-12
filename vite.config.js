@@ -1,39 +1,40 @@
 import { fileURLToPath, URL } from 'node:url'
+import { resolve } from 'node:path'
 
 import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import vueDevTools from 'vite-plugin-vue-devtools'
-import { resolve } from 'path'
 
 // https://vite.dev/config/
-export default defineConfig(({ mode }) => {
+export default defineConfig(({ command, mode }) => {
+  const isBuild = command === 'build'
+
   return {
     plugins: [
       vue(),
-      vueDevTools(),
+      !isBuild && vueDevTools(),
     ],
     publicDir: mode === 'production' ? false : true,
     build: {
       lib: {
         entry: resolve(import.meta.dirname, 'src/index.js'),
         name: 'VueThreeVrm',
+        formats: ['es', 'umd'],
         fileName: (format) => `vue-three-vrm.${format}.js`
       },
       rollupOptions: {
         external: [
           'vue',
-          'axios',
           'three',
           '@pixiv/three-vrm',
-          'vue-axios'
+          '@pixiv/three-vrm-animation',
         ],
         output: {
           globals: {
             vue: 'Vue',
-            axios: 'axios',
             three: 'THREE',
             '@pixiv/three-vrm': 'THREE_VRM',
-            'vue-axios': 'VueAxios'
+            '@pixiv/three-vrm-animation': 'THREE_VRM_ANIMATION',
           }
         }
       },
