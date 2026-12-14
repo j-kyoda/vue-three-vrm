@@ -169,6 +169,7 @@ watch(() => props.rotation, () => {
 </script>
 
 <template>
+<div/>
 </template>
 
 <style scoped>

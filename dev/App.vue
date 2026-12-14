@@ -71,7 +71,7 @@ const cb_loaded = (name, vrm_model) => {
 }
 
 cb_regist({
-  'initialized': (context) => {
+  'initialized': () => {
     context_ready.value = true
     animation.value = true
   },

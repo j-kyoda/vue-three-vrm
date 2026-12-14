@@ -68,6 +68,7 @@ watch(() => props.target, () => {
 </script>
 
 <template>
+<div/>
 </template>
 
 <style scoped>

@@ -84,6 +84,7 @@ watch(() => props.decay, () => {
 </script>
 
 <template>
+<div/>
 </template>
 
 <style scoped>

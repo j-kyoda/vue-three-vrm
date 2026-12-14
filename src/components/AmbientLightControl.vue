@@ -50,6 +50,7 @@ watch(() => props.intensity, () => {
 </script>
 
 <template>
+<div/>
 </template>
 
 <style scoped>

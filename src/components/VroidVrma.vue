@@ -76,6 +76,7 @@ watch(() => props.url, () => {
 </script>
 
 <template>
+<div/>
 </template>
 
 <style scoped>
