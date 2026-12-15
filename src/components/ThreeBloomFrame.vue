@@ -1,5 +1,5 @@
 <script setup>
-import { getCurrentInstance, onMounted, onUnmounted,
+import { getCurrentInstance, onMounted, onUnmounted, ref,
          useTemplateRef, watch } from 'vue'
 
 import * as THREE from 'three'
@@ -66,6 +66,7 @@ const props = defineProps({
 
 const dom_id = 'dom' + getCurrentInstance().uid
 const mydom = useTemplateRef(dom_id)
+const initializedFrame = ref(false)
 
 let animationTimer = null
 let animationFrameId = null
@@ -333,6 +334,7 @@ const init = () => {
     scene,
   }
   emit('initialized', context)
+  initializedFrame.value = true
 }
 
 const dispose = () => {
@@ -379,6 +381,7 @@ const dispose = () => {
     camera = null
   }
   emit('disposed')
+  initializedFrame.value = false
 }
 
 onMounted(async () => {
@@ -388,24 +391,31 @@ onMounted(async () => {
     return
   }
 
+  init()
+
   observer = new ResizeObserver((entries) => {
     const entry = entries[0]
     const el_width = entry.contentRect.width
     const el_height = entry.contentRect.height
 
-    for (const composer of [bloomComposer, finalComposer]) {
-      composer.setPixelRatio(window.devicePixelRatio)
-      composer.setSize(el_width, el_height)
+    if (bloomComposer) {
+      bloomComposer.setPixelRatio(window.devicePixelRatio)
+      bloomComposer.setSize(el_width, el_height)
     }
 
-    // Set aspect rate
-    camera.aspect = el_width / el_height
-    camera.updateProjectionMatrix()
+    if (finalComposer) {
+      finalComposer.setPixelRatio(window.devicePixelRatio)
+      finalComposer.setSize(el_width, el_height)
+    }
+
+    if (camera) {
+      // Set aspect rate
+      camera.aspect = el_width / el_height
+      camera.updateProjectionMatrix()
+    }
   })
   // watch resize
   observer.observe(mydom.value)
-
-  init()
 })
 
 onUnmounted(() => {
@@ -422,6 +432,9 @@ onUnmounted(() => {
 <div
   :ref="dom_id"
   style="display: block; width: 100%; height: 100%;">
+  <template v-if="initializedFrame">
+    <slot></slot>
+  </template>
 </div>
 </template>
 

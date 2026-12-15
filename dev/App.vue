@@ -11,7 +11,6 @@ import ThreeFrame from '@/components/ThreeFrame.vue'
 const cb_funcs = []
 
 // property for ThreeFrame
-const context_ready = ref(false)
 const render_context = ref(null)
 const animation = ref(false)
 
@@ -30,7 +29,7 @@ const vrma_url = 'models/sample.vrma'
 let _vrm_model = null
 
 
-const cb_regist = (cbModule) => {
+const register_module = (cbModule) => {
   // register callback
   cb_funcs.push(cbModule)
 }
@@ -58,6 +57,13 @@ const cb_animate = (context) => {
   cb_exec('animate', context)
 }
 
+const cb_disposed = () => {
+  // clear context
+  render_context.value = null
+  // callback for 'dispose'
+  cb_exec('disposed')
+}
+
 const cb_loading = (name) => {
   // callback for 'loading'
   const context = render_context.value
@@ -70,10 +76,8 @@ const cb_loaded = (name, vrm_model) => {
   cb_exec('loaded', context, name, vrm_model)
 }
 
-cb_regist({
+register_module({
   'initialized': () => {
-    context_ready.value = true
-    animation.value = true
   },
   'loaded': (context, name, vrm_model) => {
     // save
@@ -106,6 +110,8 @@ cb_regist({
                                   bonePos.z)
       context.controls.update()
     }
+    // animation begin
+    animation.value = true
   },
   'animate': (context) => {
     const { deltaTime } = context
@@ -113,8 +119,11 @@ cb_regist({
       // animate
       _vrm_model.updateAnimation(deltaTime)
     }
+  },
+  'disposed': () => {
+    // animation end
+    animation.value = false
   }
-
 })
 </script>
 
@@ -128,22 +137,22 @@ cb_regist({
     :useDefaultLight="true"
     v-on:initialized="cb_initialized"
     v-on:animate="cb_animate"
-    />
-</div>
-<div v-if="context_ready">
-  <VroidControl
-    :model_name="model_name"
-    :expression_name="expression_name"
-    :expression_url="expression_url"
-    :pose_name="pose_name"
-    :pose_url="pose_url"
-    :vrm_name="vrm_name"
-    :vrm_url="vrm_url"
-    :vrma_name="vrma_name"
-    :vrma_url="vrma_url"
-    v-on:loading="cb_loading"
-    v-on:loaded="cb_loaded"
-    />
+    v-on:disposed="cb_disposed"
+    >
+    <VroidControl
+      :model_name="model_name"
+      :expression_name="expression_name"
+      :expression_url="expression_url"
+      :pose_name="pose_name"
+      :pose_url="pose_url"
+      :vrm_name="vrm_name"
+      :vrm_url="vrm_url"
+      :vrma_name="vrma_name"
+      :vrma_url="vrma_url"
+      v-on:loading="cb_loading"
+      v-on:loaded="cb_loaded"
+      />
+  </ThreeFrame>
 </div>
 </template>
 
