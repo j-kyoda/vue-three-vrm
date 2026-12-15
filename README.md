@@ -21,7 +21,6 @@ import { ref } from 'vue'
 import { VroidControl, ThreeFrame } from '@j-kyoda/vue-three-vrm'
 
 
-const context_ready = ref(false)
 const render_context = ref(null)
 const animation = ref(false)
 
@@ -39,7 +38,6 @@ let _vrm_model = null
 
 const context_initialized = async (context) => {
   render_context.value = context  // save context
-  context_ready.value = true  // Begin model loading.
 }
 
 const model_loaded = (name, vrm_model) => {
@@ -76,16 +74,15 @@ const cb_animate = (context) => {
     :useDefaultLight="true"
     v-on:initialized="context_initialized"
     v-on:animate="cb_animate"
-    />
-</div>
-<div v-if="context_ready">
-  <VroidControl
-    :model_name="model_name"
-    :pose_url="pose_url"
-    :vrm_url="vrm_url"
-    :vrma_url="vrma_url"
-    v-on:loaded="model_loaded"
-    />
+    >
+    <VroidControl
+      :model_name="model_name"
+      :pose_url="pose_url"
+      :vrm_url="vrm_url"
+      :vrma_url="vrma_url"
+      v-on:loaded="model_loaded"
+      />
+  </ThreeFrame>
 </div>
 </template>
 
@@ -124,6 +121,13 @@ const cb_animate = (context) => {
 | animate      | Occurs before the rendering process in animation loop. | ContextObject  |
 | disposed     | Occurs when cleanup is complete.                       | -              |
 
+### Slots
+
+| Name         | Description                                       |
+| :----------- | :------------------------------------------------ |
+| default      | Content mounted after initialization is complete. |
+
+
 ## ThreeBloomFrame
 
 ### Props
@@ -154,6 +158,12 @@ const cb_animate = (context) => {
 | initialized  | Occurs when the renderer setup is complete.            | ContextObject  |
 | animate      | Occurs before the rendering process in animation loop. | ContextObject  |
 | disposed     | Occurs when cleanup is complete.                       | -              |
+
+### Slots
+
+| Name         | Description                                       |
+| :----------- | :------------------------------------------------ |
+| default      | Content mounted after initialization is complete. |
 
 
 ## ContextObject
